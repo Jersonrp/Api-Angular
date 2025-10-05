@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="card">
+    <h2 style="margin-top: 0">{{ titulo }}</h2>
+
+    <form class="stack" [formGroup]="form" (ngSubmit)="guardar()">
+      <div class="stack">
+        <label>Nombre</label>
+        <input type="text" formControlName="nombre" placeholder="Ej. Ana" />
+      </div>
+
+      <div class="stack">
+        <label>Apellido</label>
+        <input type="text" formControlName="apellido" placeholder="Ej. López" />
+      </div>
+
+      <div class="row">
+        <div style="flex: 1" class="stack">
+          <label>Edad</label>
+          <input type="number" formControlName="edad" min="0" max="120" />
+        </div>
+        <div style="flex: 2" class="stack">
+          <label>DPI</label>
+          <input type="text" formControlName="dpi" placeholder="13 dígitos" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 0.5rem">
+        <button class="btn btn-primary" type="submit" [disabled]="form.invalid">
+          Guardar
+        </button>
+        <button class="btn btn-outline" type="button" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+
+      <div *ngIf="error" style="color: var(--danger); font-weight: 600">
+        {{ error }}
+      </div>
+    </form>
+  </div>
+</div>

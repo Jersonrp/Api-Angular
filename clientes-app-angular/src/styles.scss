@@ -1,0 +1,173 @@
+/* estilos globales */
+/* ==== Tema base ==== */
+:root {
+  --bg: #f8fafc; /* fondo */
+  --card: #ffffff; /* tarjetas */
+  --text: #0f172a; /* texto */
+  --muted: #64748b; /* texto secundario */
+  --primary: #0ea5e9; /* azul */
+  --primary-600: #0284c7;
+  --danger: #ef4444; /* rojo */
+  --border: #e5e7eb; /* bordes */
+  --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ==== Header ==== */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.header nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 1rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.header nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ==== Contenedor principal ==== */
+.container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* ==== Tarjetas ==== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+/* ==== Botones ==== */
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+  line-height: 1;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-600);
+}
+.btn-outline {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover {
+  filter: brightness(0.95);
+}
+
+/* ==== Tabla ==== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.table thead th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--border);
+}
+.table tbody td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ==== Formularios ==== */
+form label {
+  font-weight: 600;
+  margin-top: 0.25rem;
+  display: block;
+}
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+  background: #fff;
+}
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+/* utilidades */
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.spacer {
+  height: 1rem;
+}
